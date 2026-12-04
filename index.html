@@ -53,10 +53,10 @@
    ===================================================================== */
 var PRINCIPAL = [
   { id: "jogos",   titulo: "Jogos digitais",      texto: "Jogue online com os brinquedos Xalingo", link: "https://xalingo.com.br/jogos",   cor: "azulclaro", icone: "jogo" },
-  { id: "ra",      titulo: "Realidade aumentada", texto: "Veja o brinquedo ganhar vida na câmera", link: "https://inovacaoxalingo.github.io/ra/", cor: "laranja", icone: "ra" },
+  { id: "ra",      titulo: "Realidade aumentada", texto: "O brinquedo ganha vida em 3D", link: "https://inovacaoxalingo.github.io/ra/", cor: "laranja", icone: "ra" },
   { id: "manuais", titulo: "Manuais",             texto: "Regras e instruções de montagem",        link: "https://xalingo.com.br/manuais", cor: "verde",     icone: "manual" },
   { id: "videos",  titulo: "Vídeos",              texto: "Tutoriais e oficinas no YouTube",        link: "https://www.youtube.com/@XalingoBrinquedosOficial", cor: "vermelho", icone: "video" },
-  { id: "historias", titulo: "Hora da História",  texto: "Histórias narradas para ouvir juntos",   link: "https://inovacaoxalingo.github.io/historias/", cor: "amarelo", icone: "historia", novo: true, largo: true }
+  { id: "historias", titulo: "Hora da História",  texto: "Histórias narradas para ouvir juntos",   link: "https://inovacaoxalingo.github.io/historias/", cor: "amarelo", icone: "historia", largo: true }
 ];
 var ADULTOS = [
   { id: "loja",    titulo: "Loja Xalingo",        texto: "Compre direto da fábrica",               link: "https://www.lojaxalingobrinquedos.com.br",      cor: "amarelo",   icone: "loja" },
@@ -159,8 +159,9 @@ var ADULTOS = [
     display:grid; place-items:center; box-shadow:0 3px 0 rgba(14,42,102,.18);
   }
   .bolha svg{width:34px; height:34px}
-  .bloco b{position:relative; z-index:1; margin-top:auto; padding-top:14px; font-size:19px; line-height:1.15; font-weight:800}
-  .bloco small{position:relative; z-index:1; margin-top:4px; font-size:13px; line-height:1.3; font-weight:400}
+  /* títulos alinhados pelo topo: todos começam na mesma altura, logo abaixo da bolinha do ícone */
+  .bloco b{position:relative; z-index:1; margin-top:16px; font-size:19px; line-height:1.15; font-weight:800}
+  .bloco small{position:relative; z-index:1; margin-top:5px; font-size:13px; line-height:1.3; font-weight:400}
   .selo{
     position:absolute; z-index:2; top:14px; right:12px; padding:4px 10px; border-radius:99px;
     font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-style:normal;
@@ -174,7 +175,7 @@ var ADULTOS = [
   .bloco.largo b{margin-top:0; padding-top:0; font-size:21px}
   .bloco.largo .selo{position:static; margin-bottom:6px}
   .bloco.largo .enf{position:relative; z-index:1; flex:none; width:118px; height:auto}
-  @media (max-width:619px){ .bloco.largo{padding:14px} .bloco.largo b{font-size:19px} .bloco.largo .enf{width:86px} }
+  @media (max-width:619px){ .bloco.largo{padding:14px; gap:12px} .bloco.largo b{font-size:18.5px} .bloco.largo .enf{width:72px} }
   @media (max-width:360px){ .bloco.largo .enf{display:none} }
 
   /* ---------- área dos adultos (discreta) ---------- */
