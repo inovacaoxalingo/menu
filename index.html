@@ -45,8 +45,9 @@
      titulo, texto : o que aparece no botão
      link          : para onde vai ("" = aparece como "Em breve")
      cor           : azul | vermelho | amarelo | verde | azulclaro | laranja
-     icone         : jogo | ra | manual | video | loja | insta | catalogo | contato
+     icone         : jogo | ra | manual | video | historia | loja | insta | catalogo | contato
      novo          : true mostra o selo "Novo"
+     largo         : true ocupa a linha inteira (botão comprido)
    PRINCIPAL = botões grandes coloridos (crianças e família)
    ADULTOS   = linhas discretas no fim (loja, redes sociais)
    ===================================================================== */
@@ -54,7 +55,8 @@ var PRINCIPAL = [
   { id: "jogos",   titulo: "Jogos digitais",      texto: "Jogue online com os brinquedos Xalingo", link: "https://xalingo.com.br/jogos",   cor: "azulclaro", icone: "jogo" },
   { id: "ra",      titulo: "Realidade aumentada", texto: "Veja o brinquedo ganhar vida na câmera", link: "https://inovacaoxalingo.github.io/ra/", cor: "laranja", icone: "ra" },
   { id: "manuais", titulo: "Manuais",             texto: "Regras e instruções de montagem",        link: "https://xalingo.com.br/manuais", cor: "verde",     icone: "manual" },
-  { id: "videos",  titulo: "Vídeos",              texto: "Tutoriais e oficinas no YouTube",        link: "https://www.youtube.com/@XalingoBrinquedosOficial", cor: "vermelho", icone: "video" }
+  { id: "videos",  titulo: "Vídeos",              texto: "Tutoriais e oficinas no YouTube",        link: "https://www.youtube.com/@XalingoBrinquedosOficial", cor: "vermelho", icone: "video" },
+  { id: "historias", titulo: "Hora da História",  texto: "Histórias narradas para ouvir juntos",   link: "https://inovacaoxalingo.github.io/historias/", cor: "amarelo", icone: "historia", novo: true, largo: true }
 ];
 var ADULTOS = [
   { id: "loja",    titulo: "Loja Xalingo",        texto: "Compre direto da fábrica",               link: "https://www.lojaxalingobrinquedos.com.br",      cor: "amarelo",   icone: "loja" },
@@ -166,6 +168,14 @@ var ADULTOS = [
   }
   .selo.novo{background:var(--vermelho); color:#fff}
   .embreve .bolha{opacity:.85}
+  /* botão comprido (ocupa a linha inteira) */
+  .bloco.largo{grid-column:1/-1; min-height:0; flex-direction:row; align-items:center; gap:14px; padding:16px 16px 16px 18px; animation-delay:.24s}
+  .bloco.largo .tx{position:relative; z-index:1; flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start}
+  .bloco.largo b{margin-top:0; padding-top:0; font-size:21px}
+  .bloco.largo .selo{position:static; margin-bottom:6px}
+  .bloco.largo .enf{position:relative; z-index:1; flex:none; width:118px; height:auto}
+  @media (max-width:619px){ .bloco.largo{padding:14px} .bloco.largo b{font-size:19px} .bloco.largo .enf{width:86px} }
+  @media (max-width:360px){ .bloco.largo .enf{display:none} }
 
   /* ---------- área dos adultos (discreta) ---------- */
   .adultos{margin-top:28px; padding:16px 14px 14px; background:#fff; border:1px solid var(--linha); border-radius:22px}
@@ -218,7 +228,7 @@ var ADULTOS = [
   .chip:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(14,42,102,.2)}
   .chip:focus-visible{outline:3px solid var(--marinho); outline-offset:2px}
   .chip.verde{background:var(--verde)} .chip.vermelho{background:var(--vermelho); color:#fff}
-  .chip.azulclaro{background:var(--azulclaro)} .chip.laranja{background:var(--laranja)}
+  .chip.azulclaro{background:var(--azulclaro)} .chip.laranja{background:var(--laranja)} .chip.amarelo{background:var(--amarelo)}
   .res.sem{background:rgba(255,255,255,.6); box-shadow:none; border:1px dashed var(--linha)}
   .res.sem .foto{width:52px; height:52px; flex-basis:52px}
   .res .nada{margin:6px 0 0; font-size:13px; color:var(--suave)}
@@ -317,7 +327,7 @@ var ADULTOS = [
   </section>
   </div>
   <noscript>
-    <p><a href="https://xalingo.com.br/manuais">Manuais</a> · <a href="https://xalingo.com.br/jogos">Jogos digitais</a></p>
+    <p><a href="https://xalingo.com.br/manuais">Manuais</a> · <a href="https://xalingo.com.br/jogos">Jogos digitais</a> · <a href="https://inovacaoxalingo.github.io/historias/">Hora da História</a></p>
   </noscript>
 </main>
 </div>
@@ -331,6 +341,7 @@ var ADULTOS = [
     ra:'<path d="M12 3l7.5 4.2v9.6L12 21l-7.5-4.2V7.2z"/><path d="M4.5 7.2L12 11.5l7.5-4.3M12 11.5V21"/>',
     manual:'<path d="M12 6.5C10.2 5.2 7.8 4.6 4 4.6v13c3.8 0 6.2.6 8 1.9 1.8-1.3 4.2-1.9 8-1.9v-13c-3.8 0-6.2.6-8 1.9z"/><path d="M12 6.5v13"/>',
     video:'<rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="currentColor"/>',
+    historia:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M12 6.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
     loja:'<path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>',
     insta:'<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".7" fill="currentColor"/>',
     catalogo:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
@@ -340,6 +351,7 @@ var ADULTOS = [
   function svg(nome, peso){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(peso||1.9)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONES[nome]||ICONES.catalogo)+'</svg>';
   }
+  var ENFEITE_LARGO = '<svg class="enf" viewBox="0 0 120 84" aria-hidden="true"><path d="M60 30C48 22 32 20 14 22v48c18-2 34 0 46 8 12-8 28-10 46-8V22c-18-2-34 0-46 8z" fill="#fff"/><path d="M60 30v48" stroke="#0E2A66" stroke-width="3" opacity=".3"/><path d="M24 34c10-1 20 0 28 4M24 44c10-1 20 0 28 4M24 54c10-1 20 0 28 4M68 38c8-4 18-5 28-4M68 48c8-4 18-5 28-4M68 58c8-4 18-5 28-4" fill="none" stroke="#0E2A66" stroke-width="3" stroke-linecap="round" opacity=".28"/><path d="M90 3a13 13 0 1 0 15 18A11 11 0 0 1 90 3z" fill="#0E2A66"/><path d="M30 5l1.8 4 4.3.6-3.1 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3.1-3 4.3-.6z" fill="#fff"/><circle cx="113" cy="38" r="2.6" fill="#fff"/><circle cx="7" cy="12" r="2.2" fill="#fff"/><circle cx="48" cy="9" r="1.8" fill="#0E2A66" opacity=".5"/></svg>';
   var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function alvo(link){
@@ -351,7 +363,10 @@ var ADULTOS = [
   document.getElementById('principal').innerHTML = PRINCIPAL.map(function(it){
     var ativo = !!it.link;
     var selo = !ativo ? '<em class="selo">Em breve</em>' : (it.novo ? '<em class="selo novo">Novo</em>' : '');
-    var miolo = '<span class="bolha">'+svg(it.icone)+'</span>'+selo+'<b>'+esc(it.titulo)+'</b><small>'+esc(it.texto)+'</small>';
+    var miolo = it.largo
+      ? '<span class="bolha">'+svg(it.icone)+'</span><span class="tx">'+selo+'<b>'+esc(it.titulo)+'</b><small>'+esc(it.texto)+'</small></span>'+ENFEITE_LARGO
+      : '<span class="bolha">'+svg(it.icone)+'</span>'+selo+'<b>'+esc(it.titulo)+'</b><small>'+esc(it.texto)+'</small>';
+    if (it.largo) it.cor += ' largo';
     return ativo
       ? '<a class="bloco '+esc(it.cor)+'" href="'+esc(it.link)+'" data-id="'+esc(it.id)+'"'+alvo(it.link)+'>'+miolo+'</a>'
       : '<div class="bloco embreve '+esc(it.cor)+'" aria-disabled="true">'+miolo+'</div>';
@@ -373,7 +388,7 @@ var ADULTOS = [
     if(!a || !window.xalMede) return;
     var id = a.dataset.id;
     if(id.indexOf('busca-') === 0){
-      window.xalMede('select_content', { content_type: 'busca_' + ({man:'manual', vid:'video'}[id.slice(6)] || id.slice(6)), content_id: a.dataset.ref || 'sem_ref', search_term: window.xalBuscaTermo || '' });
+      window.xalMede('select_content', { content_type: 'busca_' + ({man:'manual', vid:'video', hist:'historia'}[id.slice(6)] || id.slice(6)), content_id: a.dataset.ref || 'sem_ref', search_term: window.xalBuscaTermo || '' });
     } else {
       window.xalMede('select_content', { content_type: id.indexOf('deco-') === 0 ? 'enfeite_menu' : 'botao_menu', content_id: id.replace('deco-', '') });
     }
@@ -384,9 +399,9 @@ var ADULTOS = [
 /* =====================================================================
    BUSCA
    Procura o brinquedo pelo nome ou pela ref. e mostra tudo o que ele tem:
-   manual, vídeo, jogo digital e realidade aumentada.
+   manual, vídeo, jogo digital, realidade aumentada e Hora da História.
    Quando alguém toca na busca, a página lê os dados direto dos sites de
-   manuais, jogos e realidade aumentada. Assim, manual, jogo ou RA novo entra
+   manuais, jogos, realidade aumentada e histórias. Assim, manual, jogo, RA ou história nova entra
    sozinho na busca, sem mexer neste arquivo.
    Se essa leitura falhar, vale a cópia guardada em COPIA (gerada em 16/11/2026).
    ===================================================================== */
@@ -412,7 +427,7 @@ var COPIA = {"CATALOGO":[["09355","Balanço Ursinho – S/ Gancho","P","Balanço
     var por = {}, lista = [];
     function item(ref, nome){
       var k = ref ? ref : ('x:' + sem(nome));
-      if (!por[k]) { por[k] = { ref: ref || '', nome: nome, chave: '', man: '', manTxt: 'Manual', vid: '', jogos: [], ra: '', foto: '' }; lista.push(por[k]); }
+      if (!por[k]) { por[k] = { ref: ref || '', nome: nome, chave: '', man: '', manTxt: 'Manual', vid: '', jogos: [], ra: '', hist: '', foto: '' }; lista.push(por[k]); }
       return por[k];
     }
     function conj(a){ var o = {}; (a || []).forEach(function(r){ o[r] = 1; }); return o; }
@@ -456,9 +471,16 @@ var COPIA = {"CATALOGO":[["09355","Balanço Ursinho – S/ Gancho","P","Balanço
       it.chave += ' realidade aumentada interactive play';
     });
 
+    (d.HIST || []).forEach(function(a){
+      if (oculto[a[0]]) return;
+      var it = item(a[0], a[2]);
+      it.hist = /^https?:/.test(a[1]) ? a[1] : BASE + 'historias/' + a[1];
+      it.chave += ' historia historias narrada hora da historia ' + (a[3] || '');
+    });
+
     lista.forEach(function(it){
       it.busca = sem(it.nome + ' ' + it.chave).replace(/[–—\-\/]/g, ' ');
-      it.tem = (it.man ? 1 : 0) + (it.vid ? 1 : 0) + it.jogos.length + (it.ra ? 1 : 0);
+      it.tem = (it.man ? 1 : 0) + (it.vid ? 1 : 0) + it.jogos.length + (it.ra ? 1 : 0) + (it.hist ? 1 : 0);
       if (!it.foto && it.ref && fotos[it.ref]) it.foto = BASE + 'manuais/fotos/' + it.ref + '.webp';   /* produto que veio só da lista de jogos ou de RA */
     });
     IDX = lista;
@@ -487,15 +509,15 @@ var COPIA = {"CATALOGO":[["09355","Balanço Ursinho – S/ Gancho","P","Balanço
   }
 
   function chip(tipo, txt, url, ref, titulo){
-    var cor = { man: 'verde', vid: 'vermelho', jogo: 'azulclaro', ra: 'laranja' }[tipo];
-    var ic  = { man: 'manual', vid: 'video', jogo: 'jogo', ra: 'ra' }[tipo];
+    var cor = { man: 'verde', vid: 'vermelho', jogo: 'azulclaro', ra: 'laranja', hist: 'amarelo' }[tipo];
+    var ic  = { man: 'manual', vid: 'video', jogo: 'jogo', ra: 'ra', hist: 'historia' }[tipo];
     var fora = tipo === 'vid' ? ' target="_blank" rel="noopener"' : '';
     return '<a class="chip ' + cor + '" href="' + esc(url) + '"' + fora + ' data-id="busca-' + tipo + '" data-ref="' + esc(ref) + '"' +
            (titulo ? ' title="' + esc(titulo) + '"' : '') + '>' + icone(ic) + esc(txt) + '</a>';
   }
 
   function cartao(it){
-    var ic = it.ra ? 'ra' : it.jogos.length ? 'jogo' : it.man ? 'manual' : it.vid ? 'video' : 'catalogo';
+    var ic = it.ra ? 'ra' : it.hist ? 'historia' : it.jogos.length ? 'jogo' : it.man ? 'manual' : it.vid ? 'video' : 'catalogo';
     var foto = it.foto
       ? '<img src="' + esc(it.foto) + '" alt="" loading="lazy" onerror="this.parentNode.innerHTML=window.iconeSvg?window.iconeSvg(\'' + ic + '\',1.9):\'\'">'
       : icone(ic);
@@ -507,6 +529,7 @@ var COPIA = {"CATALOGO":[["09355","Balanço Ursinho – S/ Gancho","P","Balanço
       if (it.vid) c += chip('vid', 'Vídeo', it.vid, it.ref);
       it.jogos.forEach(function(j){ c += chip('jogo', it.jogos.length > 1 ? j.nome : 'Jogo digital', j.url, it.ref, 'Jogo ' + j.nome); });
       if (it.ra) c += chip('ra', 'Realidade aumentada', it.ra, it.ref);
+      if (it.hist) c += chip('hist', 'Hora da História', it.hist, it.ref);
       corpo = '<div class="chips">' + c + '</div>';
     } else {
       corpo = '<p class="nada">Ainda não tem manual, vídeo ou jogo on-line.</p>';
@@ -605,7 +628,16 @@ var COPIA = {"CATALOGO":[["09355","Balanço Ursinho – S/ Gancho","P","Balanço
       });
       if (lista.length) d.RA = lista;
     });
-    Promise.all([a, b, c].map(function(p){ return p.catch(function(){}); })).then(function(){
+    var e = texto(BASE + 'historias/').then(function(t){
+      var lista = [], por = {};
+      pegaConst(t, 'HISTORIAS').forEach(function(x){
+        if (x.status !== 'ok') return;
+        (x.prod || []).forEach(function(p){ if (p[1]) { var o = por[p[1]] = por[p[1]] || { nome: p[0], ids: [], nomes: [] }; o.ids.push(x.id); o.nomes.push(x.nome); } });
+      });
+      Object.keys(por).forEach(function(r){ var o = por[r]; lista.push([r, o.ids.length === 1 ? '?h=' + o.ids[0] : '?ref=' + r, o.nome, o.nomes.join(' ')]); });
+      d.HIST = lista;
+    });
+    Promise.all([a, b, c, e].map(function(p){ return p.catch(function(){}); })).then(function(){
       try { monta(d); if (campo.value) mostra(); } catch (e) { monta(COPIA); }
     });
   }
